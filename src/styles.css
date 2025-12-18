@@ -1,0 +1,373 @@
+:root {
+  --bg: #252525;
+  --panel: #2b2b2b;
+  --panel2: #303030;
+  --border: #545454;
+  --text: #cfcfcf;
+  --muted: #7d7d7d;
+
+  --good: #6ee7a8;
+  --bad: #ff6b6b;
+  --warn: #f7c948;
+  --accent: #9ad0ff;
+
+  --r: 14px;
+  --r2: 18px;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+    Arial;
+
+  --pad: 14px;
+  --gap: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: radial-gradient(
+      900px 520px at 20% 15%,
+      rgba(154, 208, 255, 0.08),
+      transparent 55%
+    ),
+    radial-gradient(
+      800px 520px at 80% 35%,
+      rgba(110, 231, 168, 0.06),
+      transparent 60%
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+/* ---------- Shell ---------- */
+.ta-shell {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+
+.ta-shellCollapsed {
+  grid-template-columns: 72px 1fr;
+}
+
+.ta-side {
+  border-right: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 12px;
+  overflow: auto;
+}
+
+.ta-main {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---------- Top Bar ---------- */
+.ta-top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.ta-topLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 280px;
+}
+
+.ta-topTitle {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.ta-topTitle b {
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+.ta-topTitle span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ta-topMid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ta-topRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------- Inputs & Buttons ---------- */
+.ta-input {
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 12px;
+  outline: none;
+  min-width: 220px;
+}
+.ta-input::placeholder {
+  color: rgba(207, 207, 207, 0.42);
+}
+
+.ta-btn {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text);
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.ta-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ta-btnPrimary {
+  border-color: rgba(154, 208, 255, 0.35);
+  background: rgba(154, 208, 255, 0.1);
+}
+.ta-btnGood {
+  border-color: rgba(110, 231, 168, 0.35);
+  background: rgba(110, 231, 168, 0.1);
+}
+.ta-btnBad {
+  border-color: rgba(255, 107, 107, 0.35);
+  background: rgba(255, 107, 107, 0.1);
+}
+
+/* ---------- Sidebar ---------- */
+.ta-logoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 12px;
+}
+.ta-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    rgba(154, 208, 255, 0.32),
+    rgba(110, 231, 168, 0.18)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow);
+}
+.ta-logoText b {
+  font-size: 13px;
+  letter-spacing: 0.6px;
+}
+.ta-logoText div {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.ta-sideCollapsed .ta-logoText {
+  display: none;
+}
+
+.ta-sideSearch {
+  padding: 0 6px 10px;
+}
+.ta-sideCollapsed .ta-sideSearch {
+  display: none;
+}
+
+.ta-group {
+  margin-top: 10px;
+}
+.ta-groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 8px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.ta-sideCollapsed .ta-groupHeader span {
+  display: none;
+}
+
+.ta-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+.ta-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+.ta-itemActive {
+  background: rgba(154, 208, 255, 0.08);
+  border-color: rgba(154, 208, 255, 0.22);
+}
+.ta-ico {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ta-itemText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+.ta-itemText b {
+  font-size: 12px;
+}
+.ta-itemText span {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.ta-sideCollapsed .ta-itemText {
+  display: none;
+}
+
+/* ---------- Content ---------- */
+.ta-content {
+  padding: 14px;
+  overflow: auto;
+}
+
+/* Consistent page layout */
+.ta-page {
+  display: grid;
+  grid-template-columns: 320px 1fr 360px;
+  gap: var(--gap);
+  align-items: start;
+}
+.ta-page2 {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--gap);
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .ta-page {
+    grid-template-columns: 1fr;
+  }
+  .ta-page2 {
+    grid-template-columns: 1fr;
+  }
+  .ta-topLeft {
+    min-width: auto;
+  }
+}
+
+/* ---------- Cards ---------- */
+.ta-card {
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.015)
+  );
+  border-radius: var(--r2);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+.ta-cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.ta-cardTitle {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+.ta-cardValue {
+  font-size: 18px;
+  font-family: var(--mono);
+}
+.ta-muted {
+  color: var(--muted);
+}
+.ta-good {
+  color: var(--good);
+}
+.ta-bad {
+  color: var(--bad);
+}
+
+/* ---------- “Live tape” slim ---------- */
+.ta-tape {
+  display: flex;
+  gap: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 14px;
+}
+.ta-tapeItem {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding-right: 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ta-tapeSym,
+.ta-tapePx,
+.ta-tapeChg {
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+/* ---------- Table ---------- */
+.ta-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+.ta-th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 8px 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.ta-td {
+  padding: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  font-family: var(--mono);
+  font-size: 12px;
+}
